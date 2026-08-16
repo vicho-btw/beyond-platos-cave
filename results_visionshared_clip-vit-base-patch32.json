@@ -1,0 +1,50 @@
+{
+  "config": {
+    "model": "openai/clip-vit-base-patch32",
+    "n_train": 6000,
+    "n_eval": 2000,
+    "steps": 300,
+    "bs": 32,
+    "lr": 1e-05,
+    "patch": 16,
+    "k": 10,
+    "ckpt": false,
+    "shared": true,
+    "doses": "0.75,1.0",
+    "out": "results_visionshared_clip-vit-base-patch32.json"
+  },
+  "shared": true,
+  "floor": {
+    "pixel_corr": 0.017987467585927536,
+    "colour_hist": 0.5419124158327339,
+    "patch_multiset": 0.001
+  },
+  "rows": [
+    {
+      "dose": 0.75,
+      "shared": true,
+      "pixel_corr": 1.0,
+      "colour_hist": 0.9999999999999212,
+      "patch_multiset": 1.0,
+      "probe_a": 0.575,
+      "probe_b": 0.579,
+      "knn": 0.52345,
+      "procr": 0.6673574906611852,
+      "cka": 0.8928849155988866,
+      "shuffled": 0.005166666666666667
+    },
+    {
+      "dose": 1.0,
+      "shared": true,
+      "pixel_corr": 1.0,
+      "colour_hist": 0.9999999999999202,
+      "patch_multiset": 1.0,
+      "probe_a": 0.499,
+      "probe_b": 0.457,
+      "knn": 0.4928,
+      "procr": 0.6501077943835301,
+      "cka": 0.8225201298414898,
+      "shuffled": 0.004916666666666666
+    }
+  ]
+}

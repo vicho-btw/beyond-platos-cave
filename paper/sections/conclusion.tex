@@ -1,0 +1,97 @@
+\section{Scope and consequences}
+
+\subsection{Scope of the falsification}
+
+The self-supervised experiments begin from shared pretrained checkpoints and adapt for
+about 300 steps. They establish representation dependence during adaptation, not during
+independent pretraining at scale. This boundary limits the experimental domain, not the
+logical result inside it. A universal representation-independent claim fails if it fails
+in a valid regime where it predicts invariance. The text experiments use one model family
+and tokenizer. Word substitution changes Qwen's segmentation and increases sequence length
+by 3.2\% frequency-weighted.
+
+Tokenization is part of the encoded input under the inheritance hypothesis, but
+replication with an unrelated tokenizer and pretraining corpus is needed to establish
+text-family generality. The vision result prevents the finding from resting on
+tokenization. It reproduces across DINOv2 and CLIP, which receive no discrete word
+segmentation. The vision bijection is exact for stored images but precedes random
+cropping, so individual training views are not invertibly paired. The
+shared-versus-independent test controls this pipeline difference at fixed severity.
+
+The seed replications are descriptive. Three repetitions establish consistent direction in
+the tested cells but do not support narrow confidence intervals. The dose correlations are
+not evidence about adaptation. A frozen checkpoint reproduces them at $+0.970$ to
+$+0.997$, so they establish that representation follows encoding without locating where
+that happens. The restoration test carries the claim about learning, and it carries it as
+persistence rather than creation: adaptation raises alignment between differently encoded
+arms in 35 of 36 dosed cells, and what the encoding costs is the part of its imposed
+difference that adaptation fails to remove.
+
+The frozen baseline is itself a shared-checkpoint baseline. It bounds what adaptation adds
+to a representation that pretraining already fixed; it says nothing about a coordinate
+system imposed from initialization onward. The equivariance argument of
+Section~\ref{sec:design} is a prediction and not a result. We expect the effect to shrink
+toward zero for encoders approaching equivariance to the transform group, and we did not
+test an equivariant encoder. Finally, the falsification is metric-specific. Local
+neighbourhood geometry is redirected; global CKA remains high, and in text it remains high
+without any training. A claim about all possible representational structure would exceed
+the evidence.
+
+\subsection{Consequences for convergence claims}
+
+Alignment remains a real phenomenon. What changes is its interpretation. When two models
+align, the observation cannot by itself distinguish discovery of a common world from
+inheritance of a common representation. The present intervention shows that the second
+cause can be decisive. Future convergence studies should therefore treat input
+representation as a causal variable, not background. Tokenization, pixel layout,
+augmentation and label partitions are candidate sources of the geometry being measured.
+
+The next tests follow directly from the account: run the recoding during independent
+pretraining, separate shared example identity from shared encoding, vary tokenizers and
+repartition labels on identical inputs.
+
+\subsection{Measuring agreement with the world}
+
+This paper measures agreement between models. That is the quantity the convergence
+literature reports, and it is a shadow of the quantity the Platonic hypothesis is about,
+which is agreement with the world. The measurement we intend next asks the direct
+question. Where ground-truth structure over the evaluation items is available, one can
+project each representation onto the part explained by that structure and re-measure
+alignment on the orthogonal remainder. The reading is sharp in both directions.
+
+If residual alignment falls to chance, the agreement between two models is agreement about
+the world, and the encoding effect we report is a perturbation of a genuinely
+world-tracking representation. If residual alignment stays well above chance, the models
+agree substantially about something that is not the world, and the encoding is the leading
+candidate for what that something is. We state both branches because the second is the one
+our account predicts and the first would be evidence against it. Committing to the reading
+in advance is what makes the measurement worth running.
+
+A second and much cheaper measurement asks where each arm's representation sits relative to
+the input geometry itself, rather than relative to the other arm. Because that geometry is
+identical across arms and doses (Section~\ref{sec:preserves}), it is a single fixed target,
+and the readable quantity is the change from frozen to adapted. If adaptation moves each arm
+toward it, the convergence we report in Section~\ref{sec:contributes} is re-grounding in a
+structure both arms were always given; if adaptation moves each arm away while cross-arm
+alignment still rises, the models are converging on something the input's metric does not
+contain, which would be the strongest available evidence for the hypothesis we argue
+against. Both branches, and the conditions under which the test would be uninformative, were
+committed before the measurement in \texttt{PREREGISTRATION-grounding.md} in the
+accompanying repository, timestamped 2026-08-15T19:14:33Z.
+
+\section{Conclusion}
+
+The same recoverable information, arranged in the same relational geometry, does not force
+models toward the same local geometry. Change which coordinate carries which content, and
+the learned neighbourhoods change with it. Restore a shared coordinate assignment, and
+alignment returns. This pattern holds across text and vision, and in all 14 fixed-severity
+cells, which draw on seven of the eight checkpoints. In 13 of those cells the restoration
+occurs without better measured competence.
+
+The representation-independent Platonic Representation Hypothesis is therefore falsified
+in this regime. Models do not converge on a universal local geometry of the world
+independently of how that world is encoded. Adaptation works against the effect rather
+than producing it, and does not finish the job. What is inherited is the part of the
+imposed difference that training fails to remove. Models do not inherit geometry from
+their inputs. They inherit it from the encoding---the transformation applied to the input
+before the model ever sees it.

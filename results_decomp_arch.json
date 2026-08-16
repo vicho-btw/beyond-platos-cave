@@ -1,0 +1,25 @@
+{
+  "config": {
+    "cond": "arch",
+    "seeds": 3,
+    "epochs": 30,
+    "block": 4,
+    "k": 10,
+    "limit": 0,
+    "out": "results_decomp_arch.json"
+  },
+  "cond": "arch",
+  "runs": [
+    {
+      "pixel_corr": NaN,
+      "colour_hist": NaN,
+      "block_multiset": NaN,
+      "acc_a": 0.6579,
+      "acc_b": 0.609,
+      "knn": 0.20051999999999998,
+      "procr": 0.14101782019086595,
+      "cka": 0.4336800354860585,
+      "shuffled_null": 0.0010066666666666668
+    }
+  ]
+}

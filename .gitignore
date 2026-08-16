@@ -1,0 +1,19 @@
+__pycache__/
+*.pyc
+venv/
+
+# regenerable and large; not evidence
+cache/
+data/
+*.log
+
+# LaTeX build products
+paper/*.aux
+paper/*.blg
+paper/*.out
+paper/*.synctex.gz
+paper/*.bak-*
+
+# The results_*.json files are NOT ignored, on purpose: they are the evidence behind
+# every number in the paper, they are small, and the tables are generated from them.
+# A table that cannot be traced to the run that produced it is not reproducible.

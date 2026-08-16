@@ -1,0 +1,66 @@
+\section{The claim under test}
+\label{sec:claim}
+
+\subsection{The strong PRH}
+
+The PRH begins from a robust observation: representations become more mutually alignable
+as models grow in scale and capability \citep{huh2024platonic}. Related work finds
+recurring subspaces across independently trained networks \citep{li2016convergent} and
+stable relative representations across seeds, architectures and modalities
+\citep{moschella2023relative}. The strong PRH explains these results by convergence on a
+shared statistical model of reality. Its distinctive claim is not merely that models
+align, but that reality is the common cause of the alignment.
+
+That claim requires representation independence. If two input streams contain the same
+recoverable information about the same examples, their surface code should not determine
+which relational geometry capable learners approach. This criterion already grants the
+ordinary invariances of the literature. We do not require matching coordinates or neurons.
+We ask whether rotation-invariant neighbourhood and shape relations survive a lossless
+recoding. A PRH that allows geometry to be determined by tokenization, pixel organization,
+labels and training conventions can accommodate any result. It is no longer the strong
+Platonic claim; it has become an inheritance account.
+
+\subsection{The encoding-inheritance hypothesis}
+
+The encoding-inheritance hypothesis reverses the causal order. Models do not first reach
+the world and then choose a code. They receive a code and construct geometry from the
+relations it makes available in the coordinates it makes them available in. Its primary
+prediction is directional: reduce the per-item correspondence between two encodings and
+their learned local geometries should diverge, even when each encoding preserves the same
+recoverable information and the same relational geometry among the inputs.
+
+Its decisive prediction concerns restoration. At a fixed recoding severity, two learners
+given the same encoding should align more than learners given independent encodings. This
+prediction does not require perfect recovery. Objectives, architecture and stochastic
+training can prevent identical inputs from producing identical representations. The
+hypothesis is therefore strong but non-exclusive. The encoding is the primary causal
+source; supervision contributes derived structure; the learning system contributes
+residual variation.
+
+That ordering belongs to the hypothesis, not to the results. The experiments below
+intervene on the encoding alone, so they can test the directional and restoration
+predictions without establishing the rank of the remaining terms.
+
+\subsection{Measurement and adjacent critiques}
+
+Representation similarity is not a single quantity. CKA compares global second-order
+structure \citep{kornblith2019similarity}; Procrustes tests linear shape correspondence
+\citep{schonemann1966procrustes,williams2021generalized}. Mutual-$k$NN measures local
+neighbourhood overlap. These metrics can disagree, and CKA can remain high when
+high-variance directions dominate the comparison \citep{davari2023reliability}. We
+therefore make a metric-specific falsification claim. The central test concerns local
+relational geometry, measured by mutual-$k$NN. CKA and Procrustes establish how far the
+conclusion extends globally. We apply the frozen-checkpoint baseline to all three measures
+rather than to the headline one alone. Doing so turns out to matter: the measures do not
+agree about how much of what they report requires any training, and the disagreement runs
+along modality lines.
+
+\citet{koepke2026backintocave} argue that cross-modal alignment can be inflated by evaluation
+choices, notably gallery size. Their work asks whether reported alignment is as large as it
+appears.
+
+We ask a different question: what causes the alignment that is measured? Their proposed
+bijection concerns correspondence between text and image representation spaces; ours
+changes the inputs within a modality before adaptation. The critiques are complementary.
+Measurement inflation can change the magnitude of an effect, while an intervention on the
+input identifies what the effect responds to.

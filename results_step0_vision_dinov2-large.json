@@ -1,0 +1,94 @@
+{
+  "arm": "vision",
+  "model": "facebook/dinov2-large",
+  "trained": false,
+  "config": {
+    "arm": "vision",
+    "models": "facebook/dinov2-small,facebook/dinov2-base,facebook/dinov2-large,openai/clip-vit-base-patch32,openai/clip-vit-large-patch14",
+    "n_train": 8000,
+    "n_eval": 2000,
+    "vocab": 5000,
+    "patch": 16,
+    "k": 10
+  },
+  "rows": [
+    {
+      "dose": 0.0,
+      "shared": false,
+      "pixel_corr": 1.0,
+      "colour_hist": 0.999999999999934,
+      "patch_multiset": 1.0,
+      "probe_a": 0.995,
+      "probe_b": 0.995,
+      "knn": 1.0,
+      "procr": 1.0,
+      "cka": 1.0,
+      "shuffled": 0.005016666666666667
+    },
+    {
+      "dose": 0.25,
+      "shared": false,
+      "pixel_corr": 0.48951105226056485,
+      "colour_hist": 0.9956890238998454,
+      "patch_multiset": 0.0,
+      "probe_a": 0.996,
+      "probe_b": 0.996,
+      "knn": 0.6947,
+      "procr": 0.8115912525468091,
+      "cka": 0.9855014106312535,
+      "shuffled": 0.004716666666666666
+    },
+    {
+      "dose": 0.5,
+      "shared": false,
+      "pixel_corr": 0.21313118033493345,
+      "colour_hist": 0.9922134566622982,
+      "patch_multiset": 0.0,
+      "probe_a": 0.987,
+      "probe_b": 0.989,
+      "knn": 0.54165,
+      "procr": 0.6353452349798985,
+      "cka": 0.9519377393846868,
+      "shuffled": 0.004816666666666666
+    },
+    {
+      "dose": 0.75,
+      "shared": false,
+      "pixel_corr": 0.07204352460541984,
+      "colour_hist": 0.9909626371818033,
+      "patch_multiset": 0.0,
+      "probe_a": 0.902,
+      "probe_b": 0.895,
+      "knn": 0.2824,
+      "procr": 0.33270727279928247,
+      "cka": 0.8052148997563264,
+      "shuffled": 0.005033333333333333
+    },
+    {
+      "dose": 1.0,
+      "shared": false,
+      "pixel_corr": 0.0016880727508995377,
+      "colour_hist": 0.9877874681896814,
+      "patch_multiset": 0.0,
+      "probe_a": 0.735,
+      "probe_b": 0.727,
+      "knn": 0.18180000000000002,
+      "procr": 0.39699391759060376,
+      "cka": 0.784403343722425,
+      "shuffled": 0.005533333333333334
+    },
+    {
+      "dose": 1.0,
+      "shared": true,
+      "pixel_corr": 1.0,
+      "colour_hist": 1.0,
+      "patch_multiset": 1.0,
+      "probe_a": 0.735,
+      "probe_b": 0.735,
+      "knn": 1.0,
+      "procr": 1.0,
+      "cka": 1.0,
+      "shuffled": 0.005033333333333333
+    }
+  ]
+}

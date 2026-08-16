@@ -1,0 +1,95 @@
+{
+  "k": 10,
+  "rows": [
+    {
+      "arm": "text",
+      "dose": 0.0,
+      "geom_a_vs_b": 1.0,
+      "geom_a_vs_orig": 1.0,
+      "geom_b_vs_orig": 1.0,
+      "input_sim": 0.9999999999936903
+    },
+    {
+      "arm": "text",
+      "dose": 0.25,
+      "geom_a_vs_b": 1.0,
+      "geom_a_vs_orig": 1.0,
+      "geom_b_vs_orig": 1.0,
+      "input_sim": 0.6954509960362052
+    },
+    {
+      "arm": "text",
+      "dose": 0.5,
+      "geom_a_vs_b": 0.99990234375,
+      "geom_a_vs_orig": 0.99990234375,
+      "geom_b_vs_orig": 1.0,
+      "input_sim": 0.23633890627187487
+    },
+    {
+      "arm": "text",
+      "dose": 0.75,
+      "geom_a_vs_b": 0.99990234375,
+      "geom_a_vs_orig": 0.99990234375,
+      "geom_b_vs_orig": 1.0,
+      "input_sim": 0.16195208124787933
+    },
+    {
+      "arm": "text",
+      "dose": 1.0,
+      "geom_a_vs_b": 0.9998046875,
+      "geom_a_vs_orig": 0.99990234375,
+      "geom_b_vs_orig": 0.99990234375,
+      "input_sim": 0.12551358611792418
+    },
+    {
+      "arm": "vision",
+      "dose": 0.0,
+      "geom_a_vs_b": 1.0,
+      "geom_a_vs_orig": 1.0,
+      "geom_b_vs_orig": 1.0,
+      "pixel_corr": 1.0,
+      "colour_hist": 0.999999999999934,
+      "patch_multiset": 1.0
+    },
+    {
+      "arm": "vision",
+      "dose": 0.25,
+      "geom_a_vs_b": 1.0,
+      "geom_a_vs_orig": 1.0,
+      "geom_b_vs_orig": 1.0,
+      "pixel_corr": 0.48951105226056485,
+      "colour_hist": 0.9956890238998454,
+      "patch_multiset": 0.0
+    },
+    {
+      "arm": "vision",
+      "dose": 0.5,
+      "geom_a_vs_b": 1.0,
+      "geom_a_vs_orig": 0.9999,
+      "geom_b_vs_orig": 0.9999,
+      "pixel_corr": 0.21313118033493345,
+      "colour_hist": 0.9922134566622982,
+      "patch_multiset": 0.0
+    },
+    {
+      "arm": "vision",
+      "dose": 0.75,
+      "geom_a_vs_b": 1.0,
+      "geom_a_vs_orig": 0.9999,
+      "geom_b_vs_orig": 0.9999,
+      "pixel_corr": 0.07204352460541984,
+      "colour_hist": 0.9909626371818033,
+      "patch_multiset": 0.0
+    },
+    {
+      "arm": "vision",
+      "dose": 1.0,
+      "geom_a_vs_b": 1.0,
+      "geom_a_vs_orig": 0.9999,
+      "geom_b_vs_orig": 0.9999,
+      "pixel_corr": 0.0016880727508995373,
+      "colour_hist": 0.9877874681896814,
+      "patch_multiset": 0.0
+    }
+  ]
+}

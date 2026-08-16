@@ -1,0 +1,50 @@
+{
+  "config": {
+    "model": "openai/clip-vit-large-patch14",
+    "n_train": 6000,
+    "n_eval": 2000,
+    "steps": 300,
+    "bs": 16,
+    "lr": 1e-05,
+    "patch": 16,
+    "k": 10,
+    "ckpt": true,
+    "shared": true,
+    "doses": "0.75,1.0",
+    "out": "results_visionshared_clip-vit-large-patch14.json"
+  },
+  "shared": true,
+  "floor": {
+    "pixel_corr": 0.017987467585927536,
+    "colour_hist": 0.5419124158327339,
+    "patch_multiset": 0.001
+  },
+  "rows": [
+    {
+      "dose": 0.75,
+      "shared": true,
+      "pixel_corr": 1.0,
+      "colour_hist": 0.9999999999999212,
+      "patch_multiset": 1.0,
+      "probe_a": 0.788,
+      "probe_b": 0.792,
+      "knn": 0.49779999999999996,
+      "procr": 0.5315991018165616,
+      "cka": 0.8691941204517332,
+      "shuffled": 0.004733333333333333
+    },
+    {
+      "dose": 1.0,
+      "shared": true,
+      "pixel_corr": 1.0,
+      "colour_hist": 0.9999999999999202,
+      "patch_multiset": 1.0,
+      "probe_a": 0.587,
+      "probe_b": 0.613,
+      "knn": 0.42575,
+      "procr": 0.5452450887384085,
+      "cka": 0.8378150928856444,
+      "shuffled": 0.005133333333333334
+    }
+  ]
+}

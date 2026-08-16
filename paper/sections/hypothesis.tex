@@ -1,0 +1,136 @@
+\section{The instrument}
+\label{sec:design}
+
+\subsection{What must be held fixed}
+
+The experiment must separate information from representation. Changing the subject matter,
+deleting content or corrupting labels would not do so, because the two arms would no
+longer describe the same underlying examples. Rotating a learned representation would not
+do so either. CKA, Procrustes and neighbourhood measures are built to ignore rotations, so
+applying one to the thing being measured is guaranteed to leave the measurement unchanged.
+
+That second point needs care, because the transforms we do use are themselves orthogonal
+maps once the data is centred (Section~\ref{sec:preserves}). What differs is where the map
+is applied. Applied to a representation it is a no-op for a rotation-invariant metric, and
+nothing downstream of it can notice. Applied to the \emph{input} it is a no-op for the
+input's own geometry and not for the model, because the model is not equivariant to it: a
+fixed encoder reads content out of coordinates, and moving content between coordinates
+changes what it reads. That asymmetry is what the design converts into a measurement, and
+Section~\ref{sec:equivariance} states it directly.
+
+We therefore use a bijection $g$ on stored inputs. Since $g^{-1}$ recovers every input, the
+transformed dataset is information-equivalent to the original under a known inverse.
+
+Invertibility does not make the learning problems identical. A finite learner need not
+infer the inverse, and recoding can alter tokenization, augmentation and optimization
+difficulty. Those changes are part of what it means to encounter a different
+representation.
+
+\subsection{Two natural-data recodings}
+
+The text intervention deranges a fraction of the 5,000 most frequent word types in
+WikiText-103. The realized token-surface changes are 25.6/48.4/75.5/100.0\% across four
+doses. The vision intervention displaces patches and applies channel permutations and
+negations to Imagenette images in \texttt{uint8} space. Its realized surface changes are
+24.9/49.8/74.7/99.6\%.
+
+\texttt{verify\_bijection.py} applies each transform and its inverse before training. Every
+modality, arm, draw and dose passes a byte-identical round trip.
+
+The text recoding increases tokenized sequence length by 3.2\% frequency-weighted. The
+increase is nearly identical across independent arms and zero between arms sharing one
+cipher. The image transform is applied before random cropping. The stored-image transform
+is invertible, while a sampled training view is not. This asymmetry is matched across arms
+and absent from the shared-versus-independent contrast.
+
+\subsection{What the recoding preserves}
+\label{sec:preserves}
+\input{tab_inputgeom}
+
+The design preserves more than the hypothesis under test requires, and this is the reason
+it can decide anything. Two properties hold, one by proof and one by measurement.
+
+\paragraph{Information.} The transform is a bijection and its inverse is checked byte-exactly,
+so the recoded dataset determines the original completely.
+
+\paragraph{Relational geometry.} Write the vision transform on the flattened image as
+$T(x) = s \odot Px + c$, where $P$ permutes coordinates, $s$ is $\pm1$ per coordinate for the
+negation, and $c$ is the constant offset it introduces. The same $T$ applies to every item.
+The text cipher is a single-cycle derangement over word types, which on bag-of-words vectors
+is a coordinate permutation: the same form with $s=1$ and $c=0$.
+
+Our metrics column-centre before taking cosines. The column mean of the transformed set is
+$s \odot P\mu + c$, so a centred transformed row is $s \odot P(x-\mu) = Q(x-\mu)$ with $Q
+= \mathrm{diag}(s)P$ orthogonal. Cosines between centred rows are therefore unchanged, and
+with them every nearest-neighbour set. The two arms are consequently handed inputs whose
+relational geometry is not merely similar but identical, at every dose, under the same
+measure used to score the representations.
+
+Table~\ref{tab:inputgeom} confirms it. Input-space mutual-$k$NN between the arms is 1.0000
+at every vision dose and 0.9998--1.0000 at every text dose, while per-item correspondence
+over the same cells falls to 0.0017 and 0.1255. The text departures are one and two
+neighbour slots out of 10,240, and arise from exact ties among integer count vectors whose
+order float arithmetic breaks differently after a permutation.
+
+\subsection{What it removes}
+
+What the recoding does remove is per-item \emph{correspondence}: how much arm $A$'s copy
+of item $i$ resembles arm $B$'s copy of the same item $i$. That quantity falls to 0.0017
+in vision and 0.1255 in text at full dose. The distinction matters for reading
+Tables~\ref{tab:textswap} and~\ref{tab:visionswap}, whose horizontal axis is
+correspondence and not geometry. We therefore call it correspondence throughout.
+Correspondence and geometry come apart here because the transform is a relabelling of
+coordinates. Which slot of the input carries which content changes completely; how the
+items sit relative to one another does not change at all.
+
+\subsection{Why the effect requires a non-equivariant encoder}
+\label{sec:equivariance}
+
+An encoder equivariant to the transform group would be untouched by this manipulation. A
+model that were permutation-invariant over patches, or that read text as a bag of types,
+would return identical representations for both arms, and cross-arm alignment would be 1.0
+at every dose. It is 0.1675 on a frozen DINOv2-S at full dose. The quantity we measure is
+therefore the encoder's boundness to a coordinate system: the fixed map from input
+positions to features that its architecture and pretraining installed. This is a property
+of the models under study, not of photographs or of English.
+
+It yields a boundary prediction, which we state as a prediction and do not test: the
+effect should shrink toward zero as an encoder approaches equivariance to the transform
+group.
+
+\subsection{The three conditions}
+\label{sec:control}
+
+Every result compares three quantities, defined once here. $K_0$ is the frozen pretrained
+checkpoint, evaluated on the two arms' independently recoded inputs, with no training at
+all. It isolates how much of a representational difference the recoding produces through
+the forward pass alone. $K_\text{ind}$ is the same comparison after 300 steps of
+adaptation, each arm on its own recoding. It is the main sweep. $K_\text{shr}$ holds
+severity fixed and gives both arms one shared recoding. Task difficulty, transform
+severity and final competence are whatever they already were at that dose, and the only
+quantity that changes is whether the two arms saw the same encoding. Separate fine-tuning
+seeds still control minibatch sampling, augmentation, dropout and newly initialized
+parameters, so alignment must be earned rather than following by construction.
+
+In the shared condition at step zero the arms are the same function evaluated at the same
+point, so their alignment is $1.0$ by construction. We measure it regardless, as a
+determinism check on the embedding path; it returned exactly $1.000000$ on all eight
+checkpoints. The contrast $K_\text{shr}$ versus $K_\text{ind}$ estimates the effect of
+sharing the complete encoded dataset. It does not separate coordinate assignment from
+token identity, pixel identity or example-level gradient correspondence, all of which are
+properties of the representation supplied to the learner.
+
+\subsection{Competence, models and scope}
+
+We measure competence with held-out language-model loss in text and linear-probe accuracy
+in vision. If lower alignment merely reflected worse adaptation, restoring a shared
+encoding without improving competence should not restore alignment. Text experiments adapt
+Qwen2.5 at 0.5B, 1.5B and 7B parameters under full fine-tuning or LoRA
+\citep{qwen2025,hu2022lora}. Vision experiments adapt DINOv2-S/B/L and CLIP ViT-B/32 and
+ViT-L/14 with InfoNCE \citep{oquab2024dinov2,radford2021clip}. Every self-supervised pair
+starts from a shared pretrained checkpoint and trains for about 300 steps. The
+falsification therefore applies to short adaptation, not independent pretraining at scale.
+
+The supervised boundary experiment uses a ResNet-18 trained from scratch on CIFAR-100. It
+is not directly comparable to the self-supervised arms and is used only to expose another
+source of shared geometry.

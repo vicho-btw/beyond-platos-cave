@@ -1,0 +1,67 @@
+\section{Introduction}
+
+Different models often learn representations that can be aligned. Neighbourhoods recur,
+distances correlate and simple maps connect spaces learned across seeds, architectures and
+modalities \citep{li2016convergent,moschella2023relative}. The Platonic Representation
+Hypothesis gives this convergence an ontological explanation: capable models approach a
+shared statistical structure because they are learning the same underlying reality
+\citep{huh2024platonic}. That explanation makes a testable claim. If the world determines
+the learned geometry, then lossless changes to its surface representation should not
+systematically redirect that geometry.
+
+Coordinates may rotate and units may permute, but the relations measured by rotation-invariant alignment methods should survive. Otherwise the common geometry belongs to the
+representation of the world, not to the world independently of that representation. We
+call this the representation-independence criterion. It is the distinctive empirical
+content of the strong PRH, and it is the criterion tested in this paper. Our alternative
+is the \emph{encoding-inheritance hypothesis}. A model never meets the world; it meets an
+encoding of the world, and what it can build its geometry out of is the relations that
+encoding makes available, in the coordinates it makes them available in.
+
+The question is therefore not whether there is a world behind the inputs, but whether a
+model can reach it except through the encoding it is handed. The position is Socratic
+rather than Platonic: we grant the world and deny the unmediated access. We test the two
+accounts with invertible recodings. In text, we derange word types in WikiText-103. In
+vision, we displace patches and transform channels in Imagenette.
+
+The instrument is built to preserve more than the hypothesis under test requires, and that
+is what lets it decide anything. The information is identical, by bijection and a
+byte-exact inverse check. The relational geometry of the inputs is also identical, because
+these transforms are coordinate permutations with sign flips and therefore act as
+orthogonal maps once the data is centred. We verify this rather than assume it
+(Table~\ref{tab:inputgeom}).
+
+So the two arms are handed datasets carrying the same information, arranged in the same
+relational geometry. What differs between them is only coordinate assignment: which
+position in the input carries which content. Learned geometry moves anyway. With
+independently drawn recodings, per-item input correspondence and mutual-$k$NN alignment
+correlate at $+0.963$ to $+0.977$ in text and $+0.855$ to $+0.988$ in vision. Holding
+severity fixed and giving both arms one shared recoding raises alignment in every one of
+14 cells, recovering a mean 88\% of the decline in text and 42\% in vision. In 13 cells it
+does so while held-out loss or probe accuracy is equal or worse.
+
+A frozen-checkpoint baseline then locates the effect, and costs us a claim. The dose
+correlations reproduce with no training at all, at $+0.970$ to $+0.997$, at or above the
+trained correlation in 8 of 9 configurations. They establish that representation follows
+encoding, not that adaptation is where it happens. What adaptation contributes is visible
+once that baseline is subtracted, and it runs the other way. Adaptation raises alignment
+between differently encoded arms in 35 of 36 dosed cells. The inherited quantity is what
+it fails to remove: 76\% of the imposed difference persists in text, and 3--17\% in
+vision.
+
+The strong PRH fails this test. Identical information in identical input geometry does not
+produce the same local geometry, and restoring the shared encoding restores alignment
+without restoring competence. The result is specific. It falsifies
+representation-independent convergence under short adaptation from shared checkpoints. It
+does not test independent pretraining, and it does not show that alignment is destroyed:
+at full dose mutual-$k$NN remains 29 to 89 times its shuffled null, and global CKA stays
+high.
+
+Our contributions are:
+
+\begin{enumerate}
+  \item A falsifiable representation-independence criterion for the strong PRH.
+  \item Recodings that preserve both the information and the relational geometry of the inputs, verified byte-exactly and measured, so that only coordinate assignment varies.
+  \item A fixed-severity shared-versus-independent encoding test across 14 cells.
+  \item A frozen-checkpoint baseline separating forward-pass sensitivity from what adaptation contributes, across 9 configurations and 3 measures.
+  \item An encoding-inheritance account, with the supervised cell as boundary evidence rather than a decomposition.
+\end{enumerate}

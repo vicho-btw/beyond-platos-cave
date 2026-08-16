@@ -1,0 +1,25 @@
+{
+  "config": {
+    "cond": "colour",
+    "seeds": 3,
+    "epochs": 30,
+    "block": 4,
+    "k": 10,
+    "limit": 0,
+    "out": "results_decomp_colour.json"
+  },
+  "cond": "colour",
+  "runs": [
+    {
+      "pixel_corr": 0.010862599266592946,
+      "colour_hist": 0.9544608582458822,
+      "block_multiset": 0.0,
+      "acc_a": 0.4329,
+      "acc_b": 0.4274,
+      "knn": 0.19713,
+      "procr": 0.3846054893837977,
+      "cka": 0.6903957468794554,
+      "shuffled_null": 0.0009633333333333334
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "config": {
+    "model": "Qwen/Qwen2.5-0.5B",
+    "mode": "full",
+    "n_train": 8000,
+    "n_eval": 1024,
+    "vocab": 5000,
+    "steps": 300,
+    "bs": 8,
+    "lr": 0.0,
+    "k": 10,
+    "shared": true,
+    "doses": "1.0",
+    "rep": 1,
+    "out": "results_rep1_textshared_Qwen2.5-0.5B-full.json"
+  },
+  "shared": true,
+  "lr": 1e-05,
+  "floor": 0.390238639556155,
+  "rows": [
+    {
+      "dose": 1.0,
+      "shared": true,
+      "rep": 1,
+      "input_sim": 0.9999999999936903,
+      "loss_a": 4.6493239402771,
+      "loss_b": 4.675659619271755,
+      "knn": 0.87021484375,
+      "procr": 0.9970423413213753,
+      "cka": 0.9996298933879507,
+      "shuffled": 0.009505208333333334
+    }
+  ]
+}

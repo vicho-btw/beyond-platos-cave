@@ -1,0 +1,330 @@
+{
+  "config": {
+    "n": 2500,
+    "k": 10,
+    "lam": 1.0,
+    "out": "results_realfrozen.json"
+  },
+  "n": 2500,
+  "models": [
+    "dinov2-s",
+    "clip-vit-b32",
+    "vit-b16",
+    "resnet50"
+  ],
+  "chance": 0.004001600640256103,
+  "to_input": {
+    "pixels16": {
+      "dinov2-s": 0.04408,
+      "clip-vit-b32": 0.03616,
+      "vit-b16": 0.03084,
+      "resnet50": 0.03104
+    },
+    "pixels32": {
+      "dinov2-s": 0.04344,
+      "clip-vit-b32": 0.036,
+      "vit-b16": 0.030080000000000003,
+      "resnet50": 0.0306
+    },
+    "rand-resnet50": {
+      "dinov2-s": 0.030320000000000003,
+      "clip-vit-b32": 0.02472,
+      "vit-b16": 0.02472,
+      "resnet50": 0.02208
+    },
+    "rand-vit-b16": {
+      "dinov2-s": 0.0322,
+      "clip-vit-b32": 0.03204,
+      "vit-b16": 0.02808,
+      "resnet50": 0.02436
+    },
+    "rand-both": {
+      "dinov2-s": 0.03276,
+      "clip-vit-b32": 0.027600000000000003,
+      "vit-b16": 0.026479999999999997,
+      "resnet50": 0.02376
+    }
+  },
+  "ladder": {
+    "pixels16": [
+      {
+        "pair": "dinov2-s|clip-vit-b32",
+        "raw": 0.40540000000000004,
+        "residual": 0.38132,
+        "placebo": 0.39184,
+        "frac_raw": 0.9400097259022229,
+        "frac_placebo": 0.9662181014632119,
+        "frac_corrected": 0.9728753005959008
+      },
+      {
+        "pair": "dinov2-s|vit-b16",
+        "raw": 0.3202,
+        "residual": 0.32404,
+        "placebo": 0.31356,
+        "frac_raw": 1.0121442739994113,
+        "frac_placebo": 0.9790005262093514,
+        "frac_corrected": 1.0338546782179894
+      },
+      {
+        "pair": "dinov2-s|resnet50",
+        "raw": 0.30920000000000003,
+        "residual": 0.31456,
+        "placebo": 0.30328,
+        "frac_raw": 1.0175623463663124,
+        "frac_placebo": 0.9806027816252666,
+        "frac_corrected": 1.0376906586781127
+      },
+      {
+        "pair": "clip-vit-b32|vit-b16",
+        "raw": 0.27040000000000003,
+        "residual": 0.2578,
+        "placebo": 0.26204,
+        "frac_raw": 0.9527024185194708,
+        "frac_placebo": 0.9686184300652997,
+        "frac_corrected": 0.9835683370749451
+      },
+      {
+        "pair": "clip-vit-b32|resnet50",
+        "raw": 0.26244,
+        "residual": 0.24904,
+        "placebo": 0.25112,
+        "frac_raw": 0.9481501199775375,
+        "frac_placebo": 0.9561984595631138,
+        "frac_corrected": 0.9915829820628935
+      },
+      {
+        "pair": "vit-b16|resnet50",
+        "raw": 0.28308,
+        "residual": 0.31164000000000003,
+        "placebo": 0.28468,
+        "frac_raw": 1.102336834615369,
+        "frac_placebo": 1.0057331560008609,
+        "frac_corrected": 1.0960529918280086
+      }
+    ],
+    "pixels32": [
+      {
+        "pair": "dinov2-s|clip-vit-b32",
+        "raw": 0.40540000000000004,
+        "residual": 0.38228,
+        "placebo": 0.39524,
+        "frac_raw": 0.9424013647366858,
+        "frac_placebo": 0.9746884890019345,
+        "frac_corrected": 0.9668744171809085
+      },
+      {
+        "pair": "dinov2-s|vit-b16",
+        "raw": 0.3202,
+        "residual": 0.32355999999999996,
+        "placebo": 0.3134,
+        "frac_raw": 1.0106262397494847,
+        "frac_placebo": 0.9784945147927093,
+        "frac_corrected": 1.0328379203674765
+      },
+      {
+        "pair": "dinov2-s|resnet50",
+        "raw": 0.30920000000000003,
+        "residual": 0.31676000000000004,
+        "placebo": 0.30920000000000003,
+        "frac_raw": 1.0247707721136796,
+        "frac_placebo": 1.0,
+        "frac_corrected": 1.0247707721136796
+      },
+      {
+        "pair": "clip-vit-b32|vit-b16",
+        "raw": 0.27040000000000003,
+        "residual": 0.25823999999999997,
+        "placebo": 0.2598,
+        "frac_raw": 0.9543540800949812,
+        "frac_placebo": 0.9602099711354277,
+        "frac_corrected": 0.993901447374555
+      },
+      {
+        "pair": "clip-vit-b32|resnet50",
+        "raw": 0.26244,
+        "residual": 0.25,
+        "placebo": 0.25379999999999997,
+        "frac_raw": 0.9518647382478035,
+        "frac_placebo": 0.9665684355676062,
+        "frac_corrected": 0.984787732788762
+      },
+      {
+        "pair": "vit-b16|resnet50",
+        "raw": 0.28308,
+        "residual": 0.31320000000000003,
+        "placebo": 0.28588,
+        "frac_raw": 1.1079266617162085,
+        "frac_placebo": 1.0100330230015069,
+        "frac_corrected": 1.0969212258266487
+      }
+    ],
+    "rand-resnet50": [
+      {
+        "pair": "dinov2-s|clip-vit-b32",
+        "raw": 0.40540000000000004,
+        "residual": 0.36984,
+        "placebo": 0.39228,
+        "frac_raw": 0.9114097115067711,
+        "frac_placebo": 0.9673142692623408,
+        "frac_corrected": 0.9422064167437522
+      },
+      {
+        "pair": "dinov2-s|vit-b16",
+        "raw": 0.3202,
+        "residual": 0.31423999999999996,
+        "placebo": 0.31623999999999997,
+        "frac_raw": 0.9811510747300803,
+        "frac_placebo": 0.9874762174381071,
+        "frac_corrected": 0.9935946379301807
+      },
+      {
+        "pair": "dinov2-s|resnet50",
+        "raw": 0.30920000000000003,
+        "residual": 0.30663999999999997,
+        "placebo": 0.30632000000000004,
+        "frac_raw": 0.9916120136757908,
+        "frac_placebo": 0.9905635153852649,
+        "frac_corrected": 1.0010584866838328
+      },
+      {
+        "pair": "clip-vit-b32|vit-b16",
+        "raw": 0.27040000000000003,
+        "residual": 0.24764,
+        "placebo": 0.26368,
+        "frac_raw": 0.9145640512304094,
+        "frac_placebo": 0.9747746232103845,
+        "frac_corrected": 0.938231289011532
+      },
+      {
+        "pair": "clip-vit-b32|resnet50",
+        "raw": 0.26244,
+        "residual": 0.23900000000000002,
+        "placebo": 0.25804,
+        "frac_raw": 0.9093014039010059,
+        "frac_placebo": 0.9829746662612808,
+        "frac_corrected": 0.9250507008074894
+      },
+      {
+        "pair": "vit-b16|resnet50",
+        "raw": 0.28308,
+        "residual": 0.31164000000000003,
+        "placebo": 0.29116,
+        "frac_raw": 1.102336834615369,
+        "frac_placebo": 1.028952437804348,
+        "frac_corrected": 1.0713195227639616
+      }
+    ],
+    "rand-vit-b16": [
+      {
+        "pair": "dinov2-s|clip-vit-b32",
+        "raw": 0.40540000000000004,
+        "residual": 0.36632,
+        "placebo": 0.39611999999999997,
+        "frac_raw": 0.9026403691137405,
+        "frac_placebo": 0.9768808246001921,
+        "frac_corrected": 0.9240025460456387
+      },
+      {
+        "pair": "dinov2-s|vit-b16",
+        "raw": 0.3202,
+        "residual": 0.3126,
+        "placebo": 0.31644,
+        "frac_raw": 0.9759644577094986,
+        "frac_placebo": 0.9881087317089099,
+        "frac_corrected": 0.9877095772866938
+      },
+      {
+        "pair": "dinov2-s|resnet50",
+        "raw": 0.30920000000000003,
+        "residual": 0.30232000000000003,
+        "placebo": 0.30796,
+        "frac_raw": 0.9774572867536884,
+        "frac_placebo": 0.9959370691242112,
+        "frac_corrected": 0.9814448292533451
+      },
+      {
+        "pair": "clip-vit-b32|vit-b16",
+        "raw": 0.27040000000000003,
+        "residual": 0.24548,
+        "placebo": 0.2644,
+        "frac_raw": 0.9064558944051759,
+        "frac_placebo": 0.977477342152129,
+        "frac_corrected": 0.9273421033058589
+      },
+      {
+        "pair": "clip-vit-b32|resnet50",
+        "raw": 0.26244,
+        "residual": 0.23692000000000002,
+        "placebo": 0.25832,
+        "frac_raw": 0.9012530643154295,
+        "frac_placebo": 0.9840580965901085,
+        "frac_corrected": 0.9158535125501134
+      },
+      {
+        "pair": "vit-b16|resnet50",
+        "raw": 0.28308,
+        "residual": 0.30996,
+        "placebo": 0.28788,
+        "frac_raw": 1.096317020814465,
+        "frac_placebo": 1.017199468002583,
+        "frac_corrected": 1.0777797819411374
+      }
+    ],
+    "rand-both": [
+      {
+        "pair": "dinov2-s|clip-vit-b32",
+        "raw": 0.40540000000000004,
+        "residual": 0.36696,
+        "placebo": 0.39164,
+        "frac_raw": 0.9042347950033824,
+        "frac_placebo": 0.9657198433726987,
+        "frac_corrected": 0.9363324169102867
+      },
+      {
+        "pair": "dinov2-s|vit-b16",
+        "raw": 0.3202,
+        "residual": 0.31348,
+        "placebo": 0.31748,
+        "frac_raw": 0.9787475205010303,
+        "frac_placebo": 0.9913978059170837,
+        "frac_corrected": 0.987239950158704
+      },
+      {
+        "pair": "dinov2-s|resnet50",
+        "raw": 0.30920000000000003,
+        "residual": 0.30496,
+        "placebo": 0.30696,
+        "frac_raw": 0.9861073976505288,
+        "frac_placebo": 0.9926605119663171,
+        "frac_corrected": 0.9933984335663686
+      },
+      {
+        "pair": "clip-vit-b32|vit-b16",
+        "raw": 0.27040000000000003,
+        "residual": 0.24567999999999998,
+        "placebo": 0.26604,
+        "frac_raw": 0.9072066496667716,
+        "frac_placebo": 0.9836335352972136,
+        "frac_corrected": 0.9223014640230327
+      },
+      {
+        "pair": "clip-vit-b32|resnet50",
+        "raw": 0.26244,
+        "residual": 0.2374,
+        "placebo": 0.25236000000000003,
+        "frac_raw": 0.9031103734505624,
+        "frac_placebo": 0.9609965081622074,
+        "frac_corrected": 0.9397644692566621
+      },
+      {
+        "pair": "vit-b16|resnet50",
+        "raw": 0.28308,
+        "residual": 0.31067999999999996,
+        "placebo": 0.28552,
+        "frac_raw": 1.0988969410148521,
+        "frac_placebo": 1.008743062901313,
+        "frac_corrected": 1.0893724888221206
+      }
+    ]
+  }
+}

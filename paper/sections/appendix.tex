@@ -1,0 +1,118 @@
+\appendix
+\section{Experimental details}
+\label{sec:details}
+
+Every reported number is produced by a script, and every table is generated from stored
+result files. The details below record the settings used by those scripts.
+
+\paragraph{Mutual-$k$NN.}
+For each evaluation item $i$, let $\mathcal{N}_k^X(i)$ and $\mathcal{N}_k^Y(i)$ be its
+$k$ nearest other items under cosine distance in spaces $X$ and $Y$.
+
+We report the mean of $|\mathcal{N}_k^X(i)\cap\mathcal{N}_k^Y(i)|/k$. Self-neighbours are
+excluded. We use $k=10$ with 2,000 vision items and 1,024 text passages. Expected overlap
+under independent neighbour sets is $k/(n-1)$. The shuffled null row-permutes $Y$ and
+averages mutual-$k$NN over three permutations.
+
+\paragraph{CKA and Procrustes.}
+CKA is linear centred kernel alignment on column-centred features
+\citep{kornblith2019similarity}.
+
+Procrustes $R^2$ is held-out variance explained by an unscaled orthogonal map
+\citep{schonemann1966procrustes}. The map is fitted on 70\% of the items and evaluated on
+the remainder. Each representation is projected onto its leading training-set principal
+components before the fit, with at most 256 dimensions. Because the fit is unscaled,
+non-monotonic values should be interpreted cautiously when spectra differ.
+
+\paragraph{Input similarity.}
+The input score is a modality-specific operationalization, not a common cross-modal scale.
+
+For text, it is the mean per-passage bag-of-words cosine between the two transformed
+versions of the same passage. The unrelated-passage value is a raw-input baseline, not the
+mutual-$k$NN null. For vision, it is the mean per-image Pearson correlation between
+mean-centred raw pixels in the two transformed versions of the same photograph. Its
+unrelated-image value has the same limited role.
+
+\paragraph{Text arm.}
+We use 8,000 WikiText-103 training passages and 1,024 held-out passages. Each is truncated to
+120 words and tokenized to at most 160 tokens.
+
+The cipher vocabulary contains the 5,000 most frequent word types. Models are Qwen2.5 at
+0.5B, 1.5B and 7B parameters \citep{qwen2025}. Models adapt for 300 steps at batch size 8
+with AdamW. The learning rate is $10^{-5}$ for full fine-tuning and $2\times10^{-4}$ for
+LoRA \citep{hu2022lora}. LoRA uses rank 16, $\alpha=32$, on the attention projections.
+Representations come from the layer at 60\% of depth and are mean-pooled over non-padding
+positions.
+
+Competence is held-out language-model loss on the evaluation passages.
+
+\paragraph{Vision arm.}
+We use 6,000 Imagenette training images and 2,000 held-out images at $224\times224$. An even
+stride through the class-ordered dataset keeps every class represented.
+
+The transform uses $16\times16$ patches, giving 196 patch positions. Encoders are
+DINOv2-S, B and L \citep{oquab2024dinov2} and CLIP ViT-B/32 and ViT-L/14
+\citep{radford2021clip}. Models adapt for 300 steps with AdamW at $10^{-5}$. Batch size is
+32, or 16 with gradient checkpointing for the two large models. The objective is InfoNCE
+over two views at temperature 0.2. Augmentation uses random resized crops with scale
+0.6--1.0 and horizontal flips; colour jitter is omitted.
+
+The bijection is applied to the whole image before cropping. Thus the stored-image
+transform is invertible, while the sampled training view is not. Representations are
+pooled encoder outputs. Competence is a held-out logistic-regression probe on ImageNet
+labels, which are not used during adaptation. The probe uses a shuffled 50\% split. A
+contiguous split is invalid because Imagenette is stored in class order.
+
+\paragraph{Supervised arm.}
+The supervised experiment uses CIFAR-100 and a ResNet-18 trained from scratch for 30 epochs
+with OneCycle scheduling, horizontal flips and roll augmentation.
+
+Images are divided into $4\times4$ blocks, giving 64 block positions. Competence is top-1
+accuracy. Every dose uses three seeds.
+
+\paragraph{Randomness.}
+Transform draws use seeds 1000 and 2000 for the two arms. Fine-tuning seeds are 0 and 31.
+
+The fine-tuning seeds control minibatch sampling, augmentation, dropout and any newly
+initialized LoRA or projection-head parameters. The pretrained backbone checkpoint is the
+same in both arms. Replication $j$ uses transform seeds $1000+100j$ and $2000+100j$, and
+fine-tuning seeds $7j$ and $31+7j$. Replication 0 is the main run.
+
+\paragraph{Invertibility.}
+\texttt{verify\_bijection.py} transforms each input, applies the exact inverse and requires a
+byte-identical result for every modality, arm, transform draw and dose.
+
+The verification runs before model loading and halts the job on failure.
+
+\paragraph{Input geometry.}
+\texttt{input\_geometry.py} computes mutual-$k$NN between the two arms' evaluation sets in
+input space, using the same metric applied to representations. Vision items are flattened
+pixel vectors; text items are counts over a type list fixed across arms and doses.
+
+Fixing that type list matters. Rebuilding a vocabulary from each arm's own text would undo
+the column permutation and make the measurement vacuous, so we use the union of the
+evaluation vocabulary with the cipher vocabulary, which is closed under every transform
+used. The computation runs in float32 because the flattened image set is large. The
+invariance is exact in exact arithmetic, so the text departures of one and two neighbour
+slots in 10,240 are tie-breaking under finite precision among integer count vectors, and
+are reported rather than rounded away.
+
+\paragraph{Step zero.}
+\texttt{step\_zero.py} loads each pretrained checkpoint, embeds the evaluation set under both
+arms' transforms and computes the same metrics, with no training and no optimizer.
+
+At step zero a LoRA adapter contributes nothing, because its $B$ matrix is
+zero-initialized, and full fine-tuning has not moved a weight. The two modes of a
+checkpoint therefore share one baseline, and we report three text models rather than four
+configurations.
+
+\paragraph{Code.}
+The primary scripts are \texttt{text\_swap.py}, \texttt{vision\_swap.py} and
+\texttt{real\_swap.py}. The \texttt{-{}-shared} flag selects the fixed-severity control.
+
+\texttt{metrics.py} implements the measures and \texttt{verify\_bijection.py} checks
+invertibility. \texttt{input\_geometry.py} measures what the recoding preserves and
+\texttt{step\_zero.py} the frozen baseline; \texttt{tables\_paper.py},
+\texttt{step0\_table.py} and \texttt{input\_geometry.py} generate the tables.
+
+The reported experiments used approximately 24 GPU-hours on NVIDIA L4 hardware.

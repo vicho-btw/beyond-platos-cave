@@ -1,0 +1,78 @@
+{
+  "config": {
+    "model": "Qwen/Qwen2.5-0.5B",
+    "mode": "lora",
+    "n_train": 8192,
+    "n_eval": 1024,
+    "steps": 200,
+    "bs": 16,
+    "k": 10,
+    "out": ""
+  },
+  "conditions": {
+    "arbitrary": [
+      {
+        "level": "none",
+        "base_vs_finetuned_knn": 0.48896484375,
+        "base_vs_finetuned_procr": 0.9583075541587895,
+        "base_vs_finetuned_own_knn": 0.48896484375
+      },
+      {
+        "level": "shape",
+        "base_vs_finetuned_knn": 0.4908203125,
+        "base_vs_finetuned_procr": 0.9636583964345367,
+        "base_vs_finetuned_own_knn": 0.40419921875
+      },
+      {
+        "level": "+scale",
+        "base_vs_finetuned_knn": 0.48173828125,
+        "base_vs_finetuned_procr": 0.9631229024504846,
+        "base_vs_finetuned_own_knn": 0.39140625
+      },
+      {
+        "level": "+orient",
+        "base_vs_finetuned_knn": 0.49345703125,
+        "base_vs_finetuned_procr": 0.959313650597732,
+        "base_vs_finetuned_own_knn": 0.34267578125
+      },
+      {
+        "level": "+pos (full)",
+        "base_vs_finetuned_knn": 0.4966796875,
+        "base_vs_finetuned_procr": 0.9657471766655961,
+        "base_vs_finetuned_own_knn": 0.2771484375
+      }
+    ],
+    "english": [
+      {
+        "level": "none",
+        "base_vs_finetuned_knn": 0.51943359375,
+        "base_vs_finetuned_procr": 0.9644382279491536,
+        "base_vs_finetuned_own_knn": 0.51943359375
+      },
+      {
+        "level": "shape",
+        "base_vs_finetuned_knn": 0.5115234375,
+        "base_vs_finetuned_procr": 0.9617598329964681,
+        "base_vs_finetuned_own_knn": 0.49208984375
+      },
+      {
+        "level": "+scale",
+        "base_vs_finetuned_knn": 0.476171875,
+        "base_vs_finetuned_procr": 0.9595900253757299,
+        "base_vs_finetuned_own_knn": 0.43271484375
+      },
+      {
+        "level": "+orient",
+        "base_vs_finetuned_knn": 0.48583984375,
+        "base_vs_finetuned_procr": 0.9648530023069128,
+        "base_vs_finetuned_own_knn": 0.3625
+      },
+      {
+        "level": "+pos (full)",
+        "base_vs_finetuned_knn": 0.48017578125,
+        "base_vs_finetuned_procr": 0.9608328502072168,
+        "base_vs_finetuned_own_knn": 0.24541015625
+      }
+    ]
+  }
+}

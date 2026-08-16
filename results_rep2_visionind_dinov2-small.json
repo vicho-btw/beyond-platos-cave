@@ -1,0 +1,39 @@
+{
+  "config": {
+    "model": "facebook/dinov2-small",
+    "n_train": 6000,
+    "n_eval": 2000,
+    "steps": 300,
+    "bs": 32,
+    "lr": 1e-05,
+    "patch": 16,
+    "k": 10,
+    "ckpt": false,
+    "shared": false,
+    "doses": "1.0",
+    "rep": 2,
+    "out": "results_rep2_visionind_dinov2-small.json"
+  },
+  "shared": false,
+  "floor": {
+    "pixel_corr": 0.017987467585927536,
+    "colour_hist": 0.5419124158327339,
+    "patch_multiset": 0.001
+  },
+  "rows": [
+    {
+      "dose": 1.0,
+      "shared": false,
+      "rep": 2,
+      "pixel_corr": -0.006222403635163335,
+      "colour_hist": 0.9861282406688934,
+      "patch_multiset": 0.0,
+      "probe_a": 0.565,
+      "probe_b": 0.606,
+      "knn": 0.41585,
+      "procr": 0.6408542384003362,
+      "cka": 0.867033990577283,
+      "shuffled": 0.0049499999999999995
+    }
+  ]
+}

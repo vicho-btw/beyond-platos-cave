@@ -1,0 +1,95 @@
+\section{What the results license}
+
+The experiments do more than identify another factor associated with alignment. They
+establish one cause; the account below places that cause among the others, and marks at
+each level whether the placement is measured or proposed.
+
+\subsection{Established: the encoding}
+
+The decisive cause is not the information and not the geometry of the inputs. Both were
+held identical between arms, the first by bijection and the second by isometry. What
+differed was the coordinate assignment, and that is what moved the learned neighbourhoods.
+This is a stronger result than the design set out to obtain. A recoding that merely
+preserved information would leave open that the two arms had been given differently-shaped
+data. They were not: their inputs occupy the same relational geometry to within one
+neighbour slot in 10,240.
+
+``Decisive'' is a claim about the effect we manipulated, not a rank against effects we did
+not. We ran no comparable intervention on labels, architecture or initialization, so
+nothing here measures whether the encoding matters more than those would. The mechanism
+includes every relation carried by the encoding: token identity, pixel identity,
+co-occurrence, adjacency, segmentation and example-level gradient correspondence. The
+claim is inheritance from the encoded input taken whole, not from any one of these in
+isolation.
+
+``The models agree because they saw the same encoded data'' is therefore not an objection.
+It is the mechanism the experiment identifies.
+
+\subsection{What the frozen baseline changes}
+
+The dose--response cannot carry a claim about learning. A frozen checkpoint reproduces it
+at $+0.970$ to $+0.997$, at or above the trained correlation in 8 of 9 configurations.
+What can carry such a claim is $K_\text{ind}-K_0$. That quantity runs in PRH's favour, and
+we report it before a reviewer finds it. Adaptation makes models substantially more
+encoding-invariant: alignment between differently encoded arms rises in 35 of 36 dosed
+cells, and retention against each condition's own ceiling goes from 39\% and 34\% frozen
+to 56\% and 70\% trained. Two models given different coordinate systems over the same
+examples do move toward one another when they learn.
+
+The surviving claim is the residual. Three hundred steps do not remove the imposed
+difference: 76\% of it persists in text and 3--17\% in vision. Nobody has measured how
+much of a coordinate difference training can overcome given a larger budget, and that is
+the experiment this result points at rather than one it settles.
+
+\subsection{Local geometry moves; global shape persists, by modality}
+
+The falsification is strongest for mutual-$k$NN. Local neighbourhood identity falls
+sharply in both modalities and recovers when a common encoding is restored. CKA remains
+high. At full dose it is 0.933--0.958 in text and 0.761--0.878 in vision, even though it
+tracks correspondence across the sweep. The measures are not contradictory: they test
+different invariants. The step-zero baseline constrains how much of that persistence can
+be credited to learning, and the answer is modality-specific. In text the frozen
+checkpoint already gives full-dose CKA of 0.949--0.956, so adaptation adds nothing and the
+persistence is a property of the forward pass. In vision, frozen 0.696--0.784 against
+trained 0.761--0.878, adaptation contributes. Procrustes $R^2$ agrees, rising with
+adaptation in every cell and about four times more in vision than in text.
+
+What the intervention exposes is thus a split between measures rather than a single
+verdict. Local neighbourhood identity is redirected by the coordinate assignment and only
+partly restored by training; global second-order structure is largely insensitive to the
+recoding, and in text insensitive to training as well.
+
+\subsection{Proposed: derived structure}
+
+Labels and objectives do not arrive from nowhere. They encode partitions, invariances and
+relations selected by a designer or dataset curator. If the supervised floor is caused by
+the shared labels, it is a second inheritance channel: the model receives both a
+coordinate system and an explicit class partition, and the partition can preserve
+agreement after the coordinates are disrupted. That would not restore representation
+independence. It adds another representation from which geometry can be inherited. The
+supervised experiment is a boundary, not a decomposition, and a label-repartition test on
+identical inputs is required to measure this level directly.
+
+\subsection{Residual: the learning system}
+
+Byte-identical transformed inputs do not reproduce the undosed ceiling perfectly. The gap
+is small in text and larger in vision, and it is where architecture, newly initialized
+parameters, data order, augmentation, dropout and optimization act. Their contribution is
+real, but it does not rescue the strong PRH. A geometry shaped jointly by an encoding and
+a learning system is not a representation-independent geometry of the world.
+
+\subsection{What has been falsified}
+
+The tested claim is that the same recoverable reality drives models toward a common
+geometry independently of its lossless representation. The design gives that claim a
+stronger case than it asks for. It requires only that information be preserved; we
+preserved the inputs' relational geometry as well, so the two arms differ in nothing a
+world-tracking learner should be sensitive to. Local geometry tracks the coordinate
+assignment anyway, and returns when the coordinates are shared.
+
+The representation-independent PRH is therefore false in this regime. It cannot explain
+the results by appealing to common underlying information, to common input geometry, or to
+matched competence. A weaker PRH can survive by allowing coordinate assignment, labels,
+objectives and architecture to determine geometry. But that concession abandons the
+hypothesis's distinctive Platonic content and becomes the encoding-inheritance account
+proposed here.

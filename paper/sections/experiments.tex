@@ -1,0 +1,177 @@
+\section{Results}
+
+\begin{figure*}[t]\centering
+\includegraphics[width=\textwidth]{fig_spine.pdf}
+\caption{\textbf{The argument in one picture.} Mutual-$k$NN against recoding dose, for one
+text and one vision configuration. \emph{Input geometry} is measured between the two arms'
+inputs and stays at 1.0 throughout: the arms are handed the same relational geometry at every
+dose. \emph{Frozen} is the pretrained checkpoint with no training, which diverges regardless,
+so the dose--response does not require learning. \emph{Trained, indep.} is the same comparison
+after 300 steps, which lies above the frozen curve at every dose: adaptation pulls
+differently-encoded arms back toward one another. \emph{Shared enc.} holds severity fixed and
+gives both arms one encoding, which pulls them back further still. The gap that remains
+between the last two curves is what the coordinate assignment costs, and it is larger in text
+than in vision. At dose 0 both arms receive the identity transform, so the frozen curve begins
+at 1.0 by construction rather than by measurement.}
+\label{fig:spine}
+\end{figure*}
+
+Figure~\ref{fig:spine} shows the whole result for one configuration per modality. The
+subsections below give it for all nine.
+
+\subsection{Lossless recoding redirects local geometry}
+\label{sec:results-dose}
+\input{tab_textswap}
+\input{tab_visionswap}
+
+Tables~\ref{tab:textswap} and~\ref{tab:visionswap} report the dose sweep in both
+modalities: four Qwen2.5 configurations on independently ciphered WikiText-103, and five
+DINOv2 and CLIP encoders on independently recoded Imagenette. All adapt self-supervised,
+with no labels. Mutual-$k$NN falls monotonically as per-item correspondence between the
+two encoded surfaces falls. In text, $r(\text{correspondence},\text{kNN})$ ranges from
+$+0.963$ to $+0.977$; in vision, from $+0.855$ to $+0.988$. For Qwen2.5-0.5B under full
+fine-tuning, mutual-$k$NN falls from 0.9593 at dose 0 to 0.2869 at dose 1. Full-dose
+endpoints for the other text configurations range from 0.3673 to 0.4528. In vision it
+falls from undosed values of 0.6392--0.7266 to 0.3468--0.4448.
+
+The same dependence therefore appears with and without tokenization, across two
+vision-model families and a $14\times$ parameter range. These endpoints are a large
+decline, not a collapse to chance. The shuffled null is 0.0088--0.0102 in text and
+0.0048--0.0052 in vision, leaving full-dose alignment at 29 to 45 times chance in text and
+67 to 89 times in vision. The recoding redirects local neighbourhoods; it does not
+dissolve them.
+
+Competence falls alongside. Held-out loss rises from 2.386 to 4.640 nats for Qwen2.5-0.5B
+full, and linear-probe accuracy falls from 0.953--0.993 to 0.469--0.680. A dose sweep
+therefore cannot distinguish a geometry effect from an adaptation-difficulty effect on its
+own. It has a second limit, which we state here rather than defer:
+Section~\ref{sec:frozen} shows that a frozen checkpoint reproduces these correlations. The
+sweep establishes \emph{that} representation follows encoding. It does not establish
+\emph{where} that happens.
+
+Global similarity is more stable than local. At full dose CKA remains between 0.933 and
+0.958 in text and 0.761 and 0.878 in vision, while mutual-$k$NN lies between 0.287 and
+0.445. Its correspondence correlation ranges from $+0.730$ to $+0.966$ in vision.
+
+\subsection{A shared encoding restores alignment}
+\label{sec:restore}
+\input{tab_shared}
+
+Table~\ref{tab:shared} is the decisive comparison. At doses 0.75 and 1.00 it replaces two
+independent transformations with one transformation shared by both arms, leaving severity,
+difficulty and budget untouched. Mutual-$k$NN rises in all 14 cells. The recovered
+fraction of the dose-induced decline averages 88\% in text and 42\% in vision. Text lifts
+range from $+0.4976$ to $+0.5949$ and vision lifts from $+0.0259$ to $+0.1761$. In 13
+cells the shared condition is equal or worse on the reported competence measure. In text
+its held-out loss is 0.10--0.16 nats higher while its alignment is substantially larger.
+
+The exception is DINOv2-L at dose 0.75, where the shared condition is better by 0.004
+probe accuracy and higher by 0.100 mutual-$k$NN. We report it but do not treat it as a
+competence-disadvantaged comparison. Those competence figures average the two arms. Taken
+arm by arm, one shared arm is better in five vision cells, by 0.005 to 0.021 probe
+accuracy. In each of those cells the mutual-$k$NN lift is 4.8 to 27.8 times that
+advantage, so the lifts are not explained by the better arm.
+
+Restoring the common encoding therefore restores geometry without restoring the competence
+measures, which rules those measures out as the cause of the other 13 lifts.
+
+\subsection{The dose--response is a forward-pass property}
+\label{sec:frozen}
+\input{tab_step0}
+
+Every cell so far is measured after 300 steps. Table~\ref{tab:step0} measures the same
+comparison with none: the frozen pretrained checkpoint, handed each arm's encoding of the
+evaluation set, with no weight updated. A difference is present before any training. At
+full dose the frozen checkpoint gives mutual-$k$NN of 0.124--0.294, because a fixed
+function given different inputs returns different outputs. In the shared condition the
+arms are then the same function at the same point, and their step-zero alignment came out
+at exactly 1.000000 on all eight checkpoints.
+
+The frozen checkpoint also reproduces the dose--response in full.
+$r(\text{correspondence},\text{kNN})$ is $+0.970$ to $+0.997$ without training, and equals
+or exceeds the trained correlation in 8 of 9 configurations. Section~\ref{sec:design}
+predicts this. The models are bound to a coordinate system, and moving content between
+coordinates changes their output whether or not anything is learned. The concession is
+that Section~\ref{sec:results-dose} cannot carry a claim about adaptation, and we do not
+ask it to.
+
+\subsection{What adaptation contributes}
+\label{sec:contributes}
+
+Subtracting that baseline shows adaptation moving alignment up rather than down.
+$K_\text{ind}-K_0$ is positive in 35 of 36 dosed cells, averaging $+0.129$ in text and
+$+0.132$ in vision. Measured against each condition's own dose-0 ceiling, the frozen
+checkpoint retains 39\% (text) and 34\% (vision) of its alignment at full dose, while the
+adapted models retain 56\% and 70\%. Against a raw denominator of 1.0 instead, the adapted
+figures are 52\% and 48\%. The direction holds either way: 300 steps of self-supervised
+adaptation on differently encoded data leaves these models substantially more
+encoding-invariant, not less.
+
+That is a result in PRH's favour and we report it as one. Two models handed different
+coordinate systems over the same examples do move toward each other when they train. What
+the encoding costs is therefore what survives adaptation, not what adaptation creates.
+Reading $1-K_0$ as the difference the encoding imposes on the frozen model, the fraction
+still present after training, $(K_\text{shr}-K_\text{ind})/(1-K_0)$, is 76\% in both text
+cells and 3\% to 17\% in the five vision cells. This ratio shares its numerator with the
+recovered fraction of Section~\ref{sec:restore}; the two are one finding read against two
+denominators, not two findings.
+
+That is the encoding-inheritance claim in its exact form. The coordinate assignment
+imposes a difference before learning begins; learning on the same underlying examples in
+the same input geometry removes part of it and leaves the rest. Text keeps three quarters
+of the imposed difference, vision little of it.
+
+\subsection{Global structure splits by modality}
+\input{tab_step0_global}
+
+Table~\ref{tab:step0global} puts the same question to the global measures, and they do not
+answer together. In text, full-dose CKA is 0.949--0.956 frozen against 0.933--0.958
+trained, a change of $-0.019$ to $+0.002$. Adaptation adds nothing, so the persistence of
+global structure under recoding is a property of the forward pass. In vision it is
+0.696--0.784 frozen against 0.761--0.878 trained, and adaptation does contribute.
+Procrustes $R^2$ tells the same story on a different invariant, which is why it is worth
+reporting alongside. It rises with adaptation in every cell: from 0.702--0.892 to
+0.800--0.913 in text, and from 0.218--0.397 to 0.471--0.670 in vision. The mean gain is
+about four times larger in vision than in text.
+
+Two measures with different invariants therefore place the modality split in the same
+place and with the same sign. The reading on which persistent global similarity reflects
+something learning preserves is available in vision and not in text.
+
+\subsection{Replication and the instability floor}
+\input{tab_reps}
+\input{tab_instability}
+
+Table~\ref{tab:reps} repeats three full-dose cells with three transform draws and three
+pairs of fine-tuning seeds, rerunning both conditions in every repetition. The mean lift
+is $+0.5745\pm0.0246$ for Qwen2.5-0.5B, $+0.1579\pm0.0210$ for DINOv2-S and
+$+0.0480\pm0.0265$ for DINOv2-L. All nine raw lifts are positive. The DINOv2-L mean is
+about 1.8 times its sample standard deviation. With only three observations we report its
+positive direction without assigning independent inferential weight.
+Table~\ref{tab:instability} compares the shared full-dose condition with the undosed
+ceiling. It retains 92--93\% of the ceiling in text and 57--81\% in vision. The missing
+alignment is the residual contribution of fine-tuning randomness and imperfect
+reproducibility under transformed input.
+
+The floor is now measured a second way. Since step-zero alignment in the shared condition
+is exactly 1.0, $1-K_\text{shr}$ is the cost adaptation imposes on two models handed
+identical input, and the two routes agree.
+
+\subsection{The supervised boundary}
+\label{sec:supervised}
+\input{tab_supervised}
+
+Table~\ref{tab:realvision} repeats the dose manipulation on CIFAR-100 with a ResNet-18
+trained from scratch for 30 epochs. The two arms receive independent block permutations
+and identical labels. Mutual-$k$NN falls from $0.3858\pm0.0019$ at dose 0 to
+$0.2139\pm0.0029$ at dose 0.50, then rises to $0.2587\pm0.0067$ at full dose. All three
+seeds place the minimum at dose 0.50 and rise afterward, and the correspondence
+correlation is $+0.805$, weaker than in the self-supervised vision experiments.
+
+The floor is consistent with labels supplying a common partition after coordinate
+assignment has been disrupted. It is not a clean estimate of that channel, because the
+protocol differs in dataset, model, objective, initialization and training length.
+Isolating it would take a label-repartition test on identical inputs, which we have not
+run.
+
+\FloatBarrier

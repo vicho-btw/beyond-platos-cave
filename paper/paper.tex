@@ -1,0 +1,109 @@
+% =============================================================================
+%  Beyond Plato's Cave -- encoding-inheritance version.
+%
+%  Sections are assembled from sections/*.tex.  The stale pre-restructure shell is in
+%  _archive/main.tex and is not part of the build.
+%
+%  Tables:  ./venv/bin/python tables_paper.py      (tab_textswap, tab_visionswap, tab_shared,
+%                                                   tab_reps, tab_instability, tab_supervised)
+%           ./venv/bin/python step0_table.py       (tab_step0, tab_step0_global)
+%           ./venv/bin/python input_geometry.py    (tab_inputgeom)
+%  Figure:  fig_spine.pdf
+%  Compile: cd paper && tectonic paper.tex
+% =============================================================================
+\documentclass[10pt,twocolumn]{article}
+\usepackage[margin=0.75in]{geometry}
+\usepackage{graphicx,booktabs,amsmath,amssymb,xcolor,microtype}
+\usepackage{placeins}
+\usepackage{dblfloatfix}
+\usepackage{capt-of}
+\usepackage{natbib}
+\usepackage[colorlinks=true,allcolors=blue!55!black]{hyperref}
+
+% Nine tables and a figure in two columns.  Left at LaTeX's defaults these queue up and get
+% flushed onto float pages holding a third of a page of content.  These are the standard
+% relaxations: allow more floats per page, and refuse to build a float page that is mostly
+% white.
+\setcounter{topnumber}{3}
+\setcounter{bottomnumber}{2}
+\setcounter{totalnumber}{5}
+\setcounter{dbltopnumber}{3}
+\renewcommand{\topfraction}{0.92}
+\renewcommand{\bottomfraction}{0.5}
+\renewcommand{\dbltopfraction}{0.92}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.80}
+\renewcommand{\dblfloatpagefraction}{0.80}
+\hypersetup{pdftitle={Beyond Plato's Cave: Models Inherit the Encoding, Not the Information},pdfauthor={Vicente Gallardo},pdfsubject={Encoding inheritance; coordinate assignment; Platonic Representation Hypothesis}}
+
+\title{\vspace{-2em}Beyond Plato's Cave: Models Inherit the Encoding,
+Not the Information}
+\author{Vicente Gallardo\\\small P\textlnot P}
+\date{}
+
+\begin{document}
+
+% The abstract spans both columns, centred and narrower than the text block, which is the
+% convention on arXiv.  article.cls in twocolumn mode would otherwise set it as a \section*
+% at full size inside the left column.
+\twocolumn[
+\begin{@twocolumnfalse}
+\maketitle
+\begin{center}
+\begin{minipage}{0.86\textwidth}
+\begin{center}\bfseries\abstractname\end{center}
+\vspace{-0.4em}
+\small
+\setlength{\parskip}{0.5em}
+\noindent
+The Platonic Representation Hypothesis explains representational convergence by appeal to a
+shared reality, which commits it to representation independence: a lossless recoding of the
+inputs should not systematically redirect the geometry a model learns
+\citep{huh2024platonic}.
+
+We test that criterion with an instrument that preserves more than it requires. Word-type
+derangements recode WikiText-103 and patch-and-channel bijections recode Imagenette; every
+transform passes a byte-exact inverse check, and because each is a coordinate permutation with
+sign flips, it acts as an orthogonal map after centring. The two arms therefore receive the
+same information \emph{and} the same relational geometry among inputs---mutual-$k$NN between
+the arms' inputs is 1.0000 at every vision dose---while per-item correspondence falls to
+0.0017. Only coordinate assignment differs.
+
+Learned local geometry moves anyway, and sharing one encoding at fixed severity restores it in
+all 14 cells without restoring competence in 13.
+
+A frozen-checkpoint baseline then locates the effect and costs us a claim: the dose
+correlations reproduce with no training at all, at $+0.970$ to $+0.997$ and at or above the
+trained correlation in 8 of 9 configurations, so they establish that representation follows
+encoding rather than that adaptation is where it happens.
+
+Adaptation in fact works against the effect, raising alignment between differently encoded
+arms in 35 of 36 dosed cells. What is inherited is the residue it fails to remove: 76\% of the
+imposed difference persists in text and 3--17\% in vision.
+
+Models inherit the encoding, not the information. Alignment stays 29 to 89 times its shuffled
+null throughout, so what a lossless recoding redirects is local neighbourhood identity rather
+than all shared structure.
+\end{minipage}
+\end{center}
+\vspace{1.4em}
+\end{@twocolumnfalse}
+]
+
+\input{sections/intro}
+\input{sections/related}
+\input{sections/hypothesis}
+\input{sections/experiments}
+
+\input{sections/analysis}
+\input{sections/conclusion}
+
+\input{sections/appendix}
+
+\FloatBarrier
+\begingroup
+\footnotesize
+\bibliographystyle{plainnat}
+\bibliography{references}
+\endgroup
+\end{document}

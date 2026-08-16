@@ -1,0 +1,62 @@
+{
+  "config": {
+    "arm": "world",
+    "seeds": 3,
+    "epochs": 30,
+    "block": 4,
+    "k": 10,
+    "no_aug": false,
+    "limit": 0,
+    "out": "results_realswap_world.json"
+  },
+  "arm": "world",
+  "runs": [
+    [
+      {
+        "pair": "fine|fine2",
+        "acc_a": 0.7464,
+        "acc_b": 0.7426,
+        "knn": 0.38628999999999997,
+        "procr": 0.6101797765585727,
+        "cka": 0.8022770086328334,
+        "shuffled_null": 0.0009000000000000001
+      },
+      {
+        "pair": "fine|coarse",
+        "acc_a": 0.7464,
+        "acc_b": 0.8217,
+        "knn": 0.19594,
+        "procr": 0.2973474129699374,
+        "cka": 0.6454820199116863,
+        "shuffled_null": 0.0009900000000000002
+      },
+      {
+        "pair": "fine|scrambled",
+        "acc_a": 0.7464,
+        "acc_b": 0.7193,
+        "knn": 0.24876,
+        "procr": 0.17350528950718502,
+        "cka": 0.4235842183962213,
+        "shuffled_null": 0.00103
+      },
+      {
+        "pair": "fine|renamed",
+        "acc_a": 0.7464,
+        "acc_b": 0.7422,
+        "knn": 0.38353000000000004,
+        "procr": 0.6065525802988878,
+        "cka": 0.8004586339080545,
+        "shuffled_null": 0.0009633333333333333
+      },
+      {
+        "pair": "coarse|scrambled",
+        "acc_a": 0.8217,
+        "acc_b": 0.7193,
+        "knn": 0.1466,
+        "procr": 0.06096499009694101,
+        "cka": 0.3699086226029547,
+        "shuffled_null": 0.0010199999999999999
+      }
+    ]
+  ]
+}
